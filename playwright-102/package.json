@@ -1,0 +1,15 @@
+{
+  "name": "playwright-102-assignment",
+  "version": "1.0.0",
+  "description": "TestMu AI Playwright 102 assignment - tests run in parallel on HyperExecute",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:local": "PW_MODE=local playwright test",
+    "test:cdp": "cross-env PW_MODE=cdp playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "cross-env": "^10.1.0"
+  }
+}

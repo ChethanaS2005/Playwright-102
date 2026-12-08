@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+reports/
+playwright-report/
+artifacts/
+hyperexecute
+hyperexecute.exe
+.env

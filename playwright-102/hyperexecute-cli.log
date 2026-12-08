@@ -1,0 +1,17 @@
+{"level":"warn","time":"2026-12-08T17:58:51.486+0530","caller":"globalconfigvalidator/setup.go:45","msg":"Found user credentials in env and cli flag both, credentials in env will be ignored"}
+{"level":"warn","time":"2026-12-08T17:58:51.487+0530","caller":"globalconfigvalidator/setup.go:50","msg":"Found key credentials in env and cli flag both, credentials in env will be ignored"}
+{"level":"debug","time":"2026-12-08T17:58:52.442+0530","caller":"cmd/bin.go:138","msg":"cli os: windows, cli arch: amd64"}
+{"level":"debug","time":"2026-12-08T17:58:52.443+0530","caller":"cmd/bin.go:139","msg":"Current binary version: 0.2.373, Environment: prod"}
+{"level":"debug","time":"2026-12-08T17:58:53.364+0530","caller":"cmd/bin.go:148","msg":"Upstream version details: {Name:cli Min:0.2.365 Max:0.2.373} "}
+{"level":"info","time":"2026-12-08T17:58:53.364+0530","caller":"cmd/bin.go:196","msg":"Generating TraceID for tracking request: 01M9AT1KC2HQ9G3P70MJ2YJEWR \n"}
+{"level":"warn","time":"2026-12-08T17:58:53.367+0530","caller":"globalconfigvalidator/setup.go:45","msg":"Found user credentials in env and cli flag both, credentials in env will be ignored"}
+{"level":"warn","time":"2026-12-08T17:58:53.370+0530","caller":"globalconfigvalidator/setup.go:50","msg":"Found key credentials in env and cli flag both, credentials in env will be ignored"}
+{"level":"debug","time":"2026-12-08T17:58:55.367+0530","caller":"core/lifecycle.go:130","msg":"Setting environment"}
+{"level":"debug","time":"2026-12-08T17:58:55.367+0530","caller":"core/lifecycle.go:133","msg":"Parsing config"}
+{"level":"debug","time":"2026-12-08T17:58:55.368+0530","caller":"yamlconfigmanager/setup.go:750","msg":"Custom location for .hyperexecute.yaml specified. Using: YAML_FILE_PATH"}
+{"level":"error","time":"2026-12-08T17:58:55.368+0530","caller":"core/lifecycle.go:138","msg":"2026-12-08T17:58:51+05:30    error    \u001b[91mERR::NO::HTY\u001b[0m     Unable to find hyperexecute config file.    No file found at location YAML_FILE_PATH"}
+{"level":"debug","time":"2026-12-08T17:58:55.368+0530","caller":"core/lifecycle.go:82","msg":"Quit requested from main goroutine...."}
+{"level":"debug","time":"2026-12-08T17:58:55.368+0530","caller":"core/lifecycle.go:83","msg":"Waiting for the goroutines to exit"}
+{"level":"debug","time":"2026-12-08T17:58:55.368+0530","caller":"core/lifecycle.go:86","msg":"All lifecycle goroutines exited"}
+{"level":"debug","time":"2026-12-08T17:58:55.368+0530","caller":"cmd/bin.go:348","msg":"main: all goroutines have finished."}
+{"level":"debug","time":"2026-12-08T17:58:55.368+0530","caller":"cmd/bin.go:387","msg":"Exiting application due to error \u001b[91mERR::NO::HTY\u001b[0m     Unable to find hyperexecute config file.    No file found at location YAML_FILE_PATH"}

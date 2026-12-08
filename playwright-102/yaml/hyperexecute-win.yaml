@@ -1,0 +1,62 @@
+---
+version: "0.1"
+project:
+  name: playwright-102-assignment
+
+# ---------------------------------------------------------------- platform
+runson: win                 # HyperExecute VM = Windows
+globalTimeout: 90
+testSuiteTimeout: 90
+testSuiteStep: 90
+jobLabel: [playwright-102, windows, chrome]
+
+# --------------------------------------------------------- parallel execution
+# Matrix = one task per value of `specs`. HyperExecute runs them in parallel.
+concurrency: 3
+matrix:
+  specs:
+    - tests/scenario1.spec.js
+    - tests/scenario2.spec.js
+    - tests/scenario3.spec.js
+retryOnFailure: true
+maxRetries: 1
+
+# -------------------------------------------- environment variables + secrets
+env:
+  # plain environment variables (injected into the tests, read in tests/support/env.js)
+  PW_MODE: cdp                       # connect to a TestMu AI cloud browser
+  PW_PLATFORM: "Windows 10"
+  PW_BROWSER: Chrome
+  PW_BROWSER_VERSION: latest
+  LT_BUILD: "Playwright 102 - Windows 10 / Chrome"
+  TEST_MESSAGE: "Welcome to TestMu AI"
+  SLIDER_TARGET: "95"
+  # SECRETS - create them once in the HyperExecute dashboard (Secrets button)
+  LT_USERNAME: ${{.secrets.LT_USERNAME}}
+  LT_ACCESS_KEY: ${{.secrets.LT_ACCESS_KEY}}
+  FORM_PASSWORD: ${{.secrets.FORM_PASSWORD}}
+
+# ------------------------------------------- pre steps + dependency caching
+cacheKey: '{{ checksum "package-lock.json" }}'
+cacheDirectories:
+  - node_modules
+pre:
+  - node --version
+  - npm ci
+
+# ------------------------------------------------------------------ tests
+testSuites:
+  - npx playwright test $specs
+
+# -------------------------------------------------------------- post steps
+post:
+  - echo "Playwright run finished"
+  - dir reports
+
+# ---------------------------------------------------- artifacts management
+mergeArtifacts: true        # collate artifacts of all tasks into one download
+uploadArtefacts:
+  - name: playwright-results
+    path:
+      - test-results/**
+      - reports/**

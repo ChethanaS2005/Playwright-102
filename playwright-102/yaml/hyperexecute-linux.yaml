@@ -1,0 +1,56 @@
+---
+version: "0.1"
+project:
+  name: playwright-102-assignment
+
+# ---------------------------------------------------------------- platform
+runson: linux               # HyperExecute VM = Linux
+globalTimeout: 90
+testSuiteTimeout: 90
+testSuiteStep: 90
+jobLabel: [playwright-102, linux, chromium]
+
+concurrency: 3
+matrix:
+  specs:
+    - tests/scenario1.spec.js
+    - tests/scenario2.spec.js
+    - tests/scenario3.spec.js
+retryOnFailure: true
+maxRetries: 1
+
+env:
+  # "local" = Chromium runs ON the HyperExecute Linux VM.
+  # To get a TestMu AI Test Session ID instead, use:
+  #   PW_MODE: cdp
+  #   PW_PLATFORM: "MacOS Ventura"     (or any other platform from the capabilities generator)
+  PW_MODE: local
+  # keep the downloaded browser inside node_modules so dependency caching covers it too
+  PLAYWRIGHT_BROWSERS_PATH: "0"
+  TEST_MESSAGE: "Welcome to TestMu AI"
+  SLIDER_TARGET: "95"
+  LT_USERNAME: ${{.secrets.LT_USERNAME}}
+  LT_ACCESS_KEY: ${{.secrets.LT_ACCESS_KEY}}
+  FORM_PASSWORD: ${{.secrets.FORM_PASSWORD}}
+
+cacheKey: '{{ checksum "package-lock.json" }}'
+cacheDirectories:
+  - node_modules
+pre:
+  - node --version
+  - npm ci
+  - npx playwright install chromium   # add --with-deps if system libraries are missing
+
+testSuites:
+  - npx playwright test $specs
+
+post:
+  - echo "Playwright run finished"
+  - ls -la reports
+
+mergeArtifacts: true
+uploadArtefacts:
+  - name: playwright-results
+    path:
+      - test-results/**
+      - reports/**
